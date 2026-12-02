@@ -1,0 +1,86 @@
+{
+ "name": "dga21b-code-v1",
+ "root": "~/.cache/dga21b/dev/v1",
+ "cpus": "0-11",
+ "max_tasks": 6,
+ "memory_total_GB": 8,
+ "core_hour_ceiling": 7,
+ "julia": "/home/matt/workspace/superconductor/.compute/envs/julia/bin/julia",
+ "python": "/home/matt/workspace/superconductor/.compute/envs/b/bin/python",
+ "dga_python": "~/.cache/dga1-venv/bin/python",
+ "env": {
+  "DGA_C_ENV": "/home/matt/workspace/superconductor/.compute/c-env",
+  "DGA_VENV_DIR": "/home/matt/.cache/dga1-venv"
+ },
+ "jobs": [
+  {
+   "type": "ed",
+   "name": "ed_2x2_b9p64",
+   "cores": 1,
+   "lx": 2,
+   "ly": 2,
+   "U": 9.9,
+   "beta": 9.64
+  },
+  {
+   "type": "dqmc",
+   "name": "v1_2x2_b9p64_lt096",
+   "L": 2,
+   "U": 9.9,
+   "beta": 9.64,
+   "ltau": 96,
+   "walkers": 6,
+   "ntherm": 2000,
+   "nbins": 200,
+   "binsize": 500,
+   "seed": 137,
+   "mem_GB": 1.3,
+   "reduce": {
+    "skip_bins": 4
+   }
+  },
+  {
+   "type": "dqmc",
+   "name": "v1_2x2_b9p64_lt128",
+   "L": 2,
+   "U": 9.9,
+   "beta": 9.64,
+   "ltau": 128,
+   "walkers": 6,
+   "ntherm": 2000,
+   "nbins": 200,
+   "binsize": 500,
+   "seed": 169,
+   "mem_GB": 1.3,
+   "reduce": {
+    "skip_bins": 4
+   }
+  },
+  {
+   "type": "dqmc",
+   "name": "v1_2x2_b9p64_lt192",
+   "L": 2,
+   "U": 9.9,
+   "beta": 9.64,
+   "ltau": 192,
+   "walkers": 6,
+   "ntherm": 2000,
+   "nbins": 200,
+   "binsize": 500,
+   "seed": 233,
+   "mem_GB": 1.3,
+   "reduce": {
+    "skip_bins": 4
+   }
+  },
+  {
+   "type": "extrapolate",
+   "name": "v1_2x2_b9p64",
+   "from": [
+    "v1_2x2_b9p64_lt096",
+    "v1_2x2_b9p64_lt128",
+    "v1_2x2_b9p64_lt192"
+   ]
+  }
+ ]
+}

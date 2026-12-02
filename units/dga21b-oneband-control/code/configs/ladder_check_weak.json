@@ -1,0 +1,18 @@
+{
+ "tag": "check_weak_32x32_U2_b10",
+ "Lx": 32,
+ "Ly": 32,
+ "U": 2.0,
+ "beta": 10.0,
+ "box": [
+  30,
+  30,
+  200
+ ],
+ "n_replicas": 6,
+ "dmft_steps": 20,
+ "dmft_nmeas": 400000,
+ "n1p": 5000000,
+ "n2p": 5000000,
+ "work_root": "~/.cache/dga21b/dev/ladder"
+}

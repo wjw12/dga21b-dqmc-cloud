@@ -1,0 +1,69 @@
+{
+ "julia": "/home/matt/workspace/superconductor/.compute/envs/julia/bin/julia",
+ "python": "/home/matt/workspace/superconductor/.compute/envs/b/bin/python",
+ "dga_python": "/home/matt/.cache/dga1-venv/bin/python",
+ "env": {
+  "DGA_C_ENV": "/home/matt/workspace/superconductor/.compute/c-env",
+  "DGA_VENV_DIR": "/home/matt/.cache/dga1-venv"
+ },
+ "name": "dga21b-dqmc",
+ "root": "~/.cache/dga21b/dqmc",
+ "cpus": "0-2,6-8",
+ "max_tasks": 3,
+ "memory_total_GB": 3,
+ "core_hour_ceiling": 20,
+ "jobs": [
+  {
+   "type": "dqmc",
+   "name": "L8_b9p64_lt096",
+   "L": 8,
+   "U": 9.9,
+   "beta": 9.64,
+   "ltau": 96,
+   "walkers": 6,
+   "ntherm": 2000,
+   "nbins": 200,
+   "binsize": 50,
+   "seed": 8096,
+   "mem_GB": 1.3,
+   "reduce": {
+    "skip_bins": 0,
+    "rebin": 1
+   },
+   "starts": [
+    "hot",
+    "neel",
+    "hot",
+    "neel",
+    "hot",
+    "neel"
+   ]
+  },
+  {
+   "type": "dqmc",
+   "name": "L8_b9p64_lt192",
+   "L": 8,
+   "U": 9.9,
+   "beta": 9.64,
+   "ltau": 192,
+   "walkers": 6,
+   "ntherm": 2000,
+   "nbins": 200,
+   "binsize": 50,
+   "seed": 8192,
+   "mem_GB": 1.3,
+   "reduce": {
+    "skip_bins": 0,
+    "rebin": 1
+   },
+   "starts": [
+    "hot",
+    "neel",
+    "hot",
+    "neel",
+    "hot",
+    "neel"
+   ]
+  }
+ ]
+}

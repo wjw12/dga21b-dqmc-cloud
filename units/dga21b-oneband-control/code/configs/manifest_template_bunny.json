@@ -1,0 +1,423 @@
+{
+ "name": "dga21b-step1",
+ "root": "~/.cache/dga21b/runs",
+ "core_hour_ceiling": 500,
+ "cpus": "0-11",
+ "max_tasks": 6,
+ "memory_total_GB": 8,
+ "julia": "/home/matt/workspace/superconductor/.compute/envs/julia/bin/julia",
+ "python": "/home/matt/workspace/superconductor/.compute/envs/b/bin/python",
+ "dga_python": "/home/matt/.cache/dga1-venv/bin/python",
+ "env": {
+  "DGA_C_ENV": "/home/matt/workspace/superconductor/.compute/c-env",
+  "DGA_VENV_DIR": "/home/matt/.cache/dga1-venv"
+ },
+ "jobs": [
+  {
+   "type": "dqmc",
+   "name": "L8_b9p64_lt192",
+   "L": 8,
+   "U": 9.9,
+   "beta": 9.64,
+   "ltau": 192,
+   "walkers": 6,
+   "ntherm": 2000,
+   "nbins": 200,
+   "binsize": 50,
+   "seed": 819200,
+   "mem_GB": 1.3,
+   "reduce": {
+    "skip_bins": 0,
+    "rebin": 1
+   },
+   "starts": [
+    "hot",
+    "neel",
+    "hot",
+    "neel",
+    "hot",
+    "neel"
+   ]
+  },
+  {
+   "type": "dqmc",
+   "name": "L8_b9p64_lt256",
+   "L": 8,
+   "U": 9.9,
+   "beta": 9.64,
+   "ltau": 256,
+   "walkers": 6,
+   "ntherm": 2000,
+   "nbins": 200,
+   "binsize": 50,
+   "seed": 825600,
+   "mem_GB": 1.3,
+   "reduce": {
+    "skip_bins": 0,
+    "rebin": 1
+   },
+   "starts": [
+    "hot",
+    "neel",
+    "hot",
+    "neel",
+    "hot",
+    "neel"
+   ]
+  },
+  {
+   "type": "dqmc",
+   "name": "L8_b9p64_lt384",
+   "L": 8,
+   "U": 9.9,
+   "beta": 9.64,
+   "ltau": 384,
+   "walkers": 6,
+   "ntherm": 2000,
+   "nbins": 400,
+   "binsize": 50,
+   "seed": 838400,
+   "mem_GB": 1.3,
+   "reduce": {
+    "skip_bins": 0,
+    "rebin": 1
+   },
+   "starts": [
+    "hot",
+    "neel",
+    "hot",
+    "neel",
+    "hot",
+    "neel"
+   ]
+  },
+  {
+   "type": "extrapolate",
+   "name": "L8_b9p64",
+   "from": [
+    "L8_b9p64_lt192",
+    "L8_b9p64_lt256",
+    "L8_b9p64_lt384"
+   ]
+  },
+  {
+   "type": "dqmc",
+   "name": "L8_b19p28_lt384",
+   "L": 8,
+   "U": 9.9,
+   "beta": 19.28,
+   "ltau": 384,
+   "walkers": 6,
+   "ntherm": 2000,
+   "nbins": 200,
+   "binsize": 50,
+   "seed": 838410,
+   "mem_GB": 1.3,
+   "reduce": {
+    "skip_bins": 0,
+    "rebin": 1
+   },
+   "starts": [
+    "hot",
+    "uniform",
+    "hot",
+    "uniform",
+    "hot",
+    "uniform"
+   ],
+   "extra": {
+    "hst": "density"
+   }
+  },
+  {
+   "type": "dqmc",
+   "name": "L8_b19p28_lt512",
+   "L": 8,
+   "U": 9.9,
+   "beta": 19.28,
+   "ltau": 512,
+   "walkers": 6,
+   "ntherm": 2000,
+   "nbins": 200,
+   "binsize": 50,
+   "seed": 851210,
+   "mem_GB": 1.3,
+   "reduce": {
+    "skip_bins": 0,
+    "rebin": 1
+   },
+   "starts": [
+    "hot",
+    "uniform",
+    "hot",
+    "uniform",
+    "hot",
+    "uniform"
+   ],
+   "extra": {
+    "hst": "density"
+   }
+  },
+  {
+   "type": "dqmc",
+   "name": "L8_b19p28_lt768",
+   "L": 8,
+   "U": 9.9,
+   "beta": 19.28,
+   "ltau": 768,
+   "walkers": 6,
+   "ntherm": 2000,
+   "nbins": 400,
+   "binsize": 50,
+   "seed": 876810,
+   "mem_GB": 1.3,
+   "reduce": {
+    "skip_bins": 0,
+    "rebin": 1
+   },
+   "starts": [
+    "hot",
+    "uniform",
+    "hot",
+    "uniform",
+    "hot",
+    "uniform"
+   ],
+   "extra": {
+    "hst": "density"
+   }
+  },
+  {
+   "type": "extrapolate",
+   "name": "L8_b19p28",
+   "from": [
+    "L8_b19p28_lt384",
+    "L8_b19p28_lt512",
+    "L8_b19p28_lt768"
+   ]
+  },
+  {
+   "type": "dqmc",
+   "name": "L4_b9p64_lt192",
+   "L": 4,
+   "U": 9.9,
+   "beta": 9.64,
+   "ltau": 192,
+   "walkers": 6,
+   "ntherm": 2000,
+   "nbins": 100,
+   "binsize": 50,
+   "seed": 419200,
+   "mem_GB": 1.3,
+   "reduce": {
+    "skip_bins": 0,
+    "rebin": 1
+   },
+   "starts": [
+    "hot",
+    "neel",
+    "hot",
+    "neel",
+    "hot",
+    "neel"
+   ]
+  },
+  {
+   "type": "dqmc",
+   "name": "L4_b9p64_lt256",
+   "L": 4,
+   "U": 9.9,
+   "beta": 9.64,
+   "ltau": 256,
+   "walkers": 6,
+   "ntherm": 2000,
+   "nbins": 100,
+   "binsize": 50,
+   "seed": 425600,
+   "mem_GB": 1.3,
+   "reduce": {
+    "skip_bins": 0,
+    "rebin": 1
+   },
+   "starts": [
+    "hot",
+    "neel",
+    "hot",
+    "neel",
+    "hot",
+    "neel"
+   ]
+  },
+  {
+   "type": "dqmc",
+   "name": "L4_b9p64_lt384",
+   "L": 4,
+   "U": 9.9,
+   "beta": 9.64,
+   "ltau": 384,
+   "walkers": 6,
+   "ntherm": 2000,
+   "nbins": 200,
+   "binsize": 50,
+   "seed": 438400,
+   "mem_GB": 1.3,
+   "reduce": {
+    "skip_bins": 0,
+    "rebin": 1
+   },
+   "starts": [
+    "hot",
+    "neel",
+    "hot",
+    "neel",
+    "hot",
+    "neel"
+   ]
+  },
+  {
+   "type": "extrapolate",
+   "name": "L4_b9p64",
+   "from": [
+    "L4_b9p64_lt192",
+    "L4_b9p64_lt256",
+    "L4_b9p64_lt384"
+   ]
+  },
+  {
+   "type": "dqmc",
+   "name": "L4_b19p28_lt384",
+   "L": 4,
+   "U": 9.9,
+   "beta": 19.28,
+   "ltau": 384,
+   "walkers": 6,
+   "ntherm": 2000,
+   "nbins": 100,
+   "binsize": 50,
+   "seed": 438410,
+   "mem_GB": 1.3,
+   "reduce": {
+    "skip_bins": 0,
+    "rebin": 1
+   },
+   "starts": [
+    "hot",
+    "uniform",
+    "hot",
+    "uniform",
+    "hot",
+    "uniform"
+   ],
+   "extra": {
+    "hst": "density"
+   }
+  },
+  {
+   "type": "dqmc",
+   "name": "L4_b19p28_lt512",
+   "L": 4,
+   "U": 9.9,
+   "beta": 19.28,
+   "ltau": 512,
+   "walkers": 6,
+   "ntherm": 2000,
+   "nbins": 100,
+   "binsize": 50,
+   "seed": 451210,
+   "mem_GB": 1.3,
+   "reduce": {
+    "skip_bins": 0,
+    "rebin": 1
+   },
+   "starts": [
+    "hot",
+    "uniform",
+    "hot",
+    "uniform",
+    "hot",
+    "uniform"
+   ],
+   "extra": {
+    "hst": "density"
+   }
+  },
+  {
+   "type": "dqmc",
+   "name": "L4_b19p28_lt768",
+   "L": 4,
+   "U": 9.9,
+   "beta": 19.28,
+   "ltau": 768,
+   "walkers": 6,
+   "ntherm": 2000,
+   "nbins": 200,
+   "binsize": 50,
+   "seed": 476810,
+   "mem_GB": 1.3,
+   "reduce": {
+    "skip_bins": 0,
+    "rebin": 1
+   },
+   "starts": [
+    "hot",
+    "uniform",
+    "hot",
+    "uniform",
+    "hot",
+    "uniform"
+   ],
+   "extra": {
+    "hst": "density"
+   }
+  },
+  {
+   "type": "extrapolate",
+   "name": "L4_b19p28",
+   "from": [
+    "L4_b19p28_lt384",
+    "L4_b19p28_lt512",
+    "L4_b19p28_lt768"
+   ]
+  },
+  {
+   "type": "ed",
+   "name": "ed_2x2_b9p64",
+   "cores": 2,
+   "lx": 2,
+   "ly": 2,
+   "U": 9.9,
+   "beta": 9.64,
+   "mem_GB": 3
+  },
+  {
+   "type": "ed",
+   "name": "ed_2x2_b19p28",
+   "cores": 2,
+   "lx": 2,
+   "ly": 2,
+   "U": 9.9,
+   "beta": 19.28,
+   "mem_GB": 3
+  },
+  {
+   "type": "ed",
+   "name": "ed_4x2_b9p64",
+   "cores": 2,
+   "lx": 4,
+   "ly": 2,
+   "U": 9.9,
+   "beta": 9.64,
+   "mem_GB": 3
+  },
+  {
+   "type": "ed",
+   "name": "ed_4x2_b19p28",
+   "cores": 2,
+   "lx": 4,
+   "ly": 2,
+   "U": 9.9,
+   "beta": 19.28,
+   "mem_GB": 3
+  }
+ ]
+}

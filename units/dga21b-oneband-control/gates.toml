@@ -1,0 +1,257 @@
+# DGA2-1B step 1: registered comparison of the lambda-corrected ladder against same-lattice DQMC.
+# Read by the comparison script in code/. Registered before any production run; not revised afterwards.
+# Units: t = 1 (|t| = 0.482 eV). Momenta are integer pairs K on an L x L grid, q = 2 pi K / L.
+# The README's "Step 1 registration" section is the prose version of this file.
+
+[model]
+U_over_t = 9.9
+filling = 1.0          # half filling, mu = U/2 (particle-hole symmetric form)
+t_eV = 0.482
+beta_t = [9.64, 19.28] # beta = 20 and 40 eV^-1: 580 K and 290 K
+
+[lattices]
+primary = 8            # the check's pass or fail is decided on 8 x 8
+secondary = [4]        # gates applied and reported; labelled secondary
+
+[dqmc]
+# Ltau per beta_t; dtau = beta / Ltau = 0.1004, 0.0753, 0.0502 at both temperatures
+Ltau = { "9.64" = [96, 128, 192], "19.28" = [192, 256, 384] }
+extrapolation = "Q(dtau) = Q0 + a dtau^2, weighted least squares over the three dtau"
+extrapolation_pvalue_min = 0.01   # below this: use Q(dtau_min), Trotter systematic = |Q0 - Q(dtau_min)| from the fit
+symmetric_trotter = true
+checkerboard = false
+dG_max_final = 1.0e-5             # stabilization error bound at the end of every walker
+walkers_min = 6
+thermalization_sweeps_min = 2000
+bins_per_walker_min = 20
+binning_plateau_tol = 0.2         # jackknife error at bin size b and 2b differ by less than 20% (superseded: amendment A3, [dqmc.binning_plateau])
+
+[ladder]
+lambda_scheme = "sp"              # Moriya lambda in the magnetic channel only, as DGA1 and DGA2-M
+double_occupancy_estimator = "galitskii_migdal"   # d = T sum_{k,nu} Sigma G / U; DMFT d reported beside it
+error = "sqrt(sigma_jackknife^2 + delta_box^2 + delta_shell^2)"  # deltas: change between the two largest settings (A12 adds delta_loop)
+dmft_branch = "cooling"           # if two DMFT solutions coexist, gate the one warm-started from beta_t = 9.64
+
+[noise]
+max_fraction_of_gate = 0.3333     # reference error and ladder error each at most gate/3, else "protocol failed"
+
+# Primary gates G1-G4. Pass if |ladder - DQMC| <= tolerance; miss otherwise.
+[gates.G1_chi_m]
+quantity = "chi_m(q, i Omega_m), relative to DQMC"
+tolerance_rel = 0.05
+m = [0, 1, 2, 3]
+q = { "8" = [[4, 4], [3, 3], [4, 2], [4, 0], [3, 1], [2, 2]], "4" = [[2, 2], [2, 1], [2, 0], [1, 1]] }
+
+[gates.G2_single_pole_E]
+quantity = "E_m(q) = Omega_m sqrt(r_m / (1 - r_m)), r_m = chi_m(q, i Omega_m) / chi_m(q, 0), relative to DQMC"
+tolerance_rel = 0.03
+m = [1, 2, 3]
+gate_m = "the m with the smallest propagated DQMC error sigma_E/E at that (L, beta, q), chosen from DQMC data alone; other m reported"
+q = { "8" = [[4, 0], [3, 1], [2, 2]], "4" = [[2, 0], [1, 1]] }
+
+[gates.G3_double_occupancy]
+quantity = "<n_up n_dn>, relative to DQMC"
+tolerance_rel = 0.02
+
+[gates.G4_im_sigma]
+quantity = "Im Sigma(k, i nu_0), absolute"
+tolerance_abs = 0.02075           # 10 meV / 482 meV
+n = [0]
+k = { "8" = [[4, 0], [3, 1], [2, 2]], "4" = [[2, 0], [1, 1]] }
+
+# Supplementary gates, reported with the same noise rule; they do not decide the check.
+[supplementary.S1_im_sigma_rel]
+quantity = "Im Sigma(k, i nu_0), relative to DQMC"
+tolerance_rel = 0.05
+k = { "8" = [[4, 0], [3, 1], [2, 2]], "4" = [[2, 0], [1, 1]] }
+# Amendment before any run: if G4 reads "protocol failed" on the DQMC Sigma error, S1 is the self-energy
+# comparison whose bias enters DGA2-M's u_method; G4's own verdict is still recorded as it reads.
+replaces_G4_for_u_method_if_G4_protocol_failed = true
+
+[supplementary.S2_gap_ratio]
+quantity = "R(k) = G(k, beta/2) / G0(k, beta/2) with G0 the U = 0 lattice function at the same beta"
+tolerance_abs = 0.03
+verdict = "gapped R <= 0.10, metallic R >= 0.30 (DGA2-M precondition a); verdicts must agree"
+k = { "8" = [[4, 0], [3, 1], [2, 2]], "4" = [[2, 0], [1, 1]] }
+
+# Physical-failure flags of the ladder: a result, not a protocol failure.
+[flags]
+F1_causality = "Im Sigma(k, i nu_n) > 3 sigma at any k and n >= 0 in the box; chi_m(q, i Omega_m) <= 0; r_m outside (0, 1) or not decreasing in m"
+F2_no_lambda = "no sp root with chi^lambda(q, 0) > 0 for every q on the grid"
+F3_flat = "spread_q std(ln E_m) over the G1 list without (pi, pi): ladder below one third of DQMC while DQMC's spread exceeds 3 sigma"
+# Amendment A7: F1's chi and r tests at 3 sigma of the ladder error: chi_m + 3 sigma <= 0; r_m + 3 sigma <= 0 or r_m - 3 sigma >= 1;
+# r_(m+1) - r_m >= 3 sqrt(sigma_m^2 + sigma_(m+1)^2) with r_0 = 1.
+F1_errors = "3_sigma"
+# Amendment A10: replaces the 3 sigma of F1 (and of A7) by the critical value c of a one-sided Student t with
+# (ladder replicas - 1) degrees of freedom, Sidak over every test F1 makes at the irreducible momenta (each Im Sigma
+# element of the box; chi_m; r <= 0, r >= 1 and the rise in m per r element), family-wise rate F1_alpha.
+F1_alpha = 0.05
+F1_momenta = "irreducible"
+
+# ED-torus validations (2 x 2 and 4 x 2, U = 9.9, both beta).
+[ed]
+V0_machine = 1.0e-10              # U = 0 analytic limits, kron.lowest ground energy, SU(2) chi_zz = chi_xx, chi(q, tau = 0) = S(q), q = 0 conservation
+V0_thermal_weight_discarded = 1.0e-10
+V1_dqmc_vs_ed = "every G1-G4 quantity at the torus momenta: |DQMC - ED| <= 3 sigma_DQMC and <= gate/3"
+V1_hopping_matrix = 1.0e-12       # DQMC torus hopping matrix equals the lattice-sum folding used by ED and the ladder
+V2_ladder_vs_ed = "G1-G4 tolerances; reported as tiny-torus ladder bias, outside the check"
+# Amendment A1: V1's Im Sigma element takes S1's relative tolerance (5%, so 1.67% at gate/3) instead of 0.0069t absolute.
+V1_im_sigma = "S1_relative"
+# Amendment A5 for V1: pass if both V1 conditions hold; fail (pipeline bias) if |d| > 3 sigma or |d| - 2 sigma > gate/3;
+# otherwise protocol failed (statistics short of the gate).
+V1_reading = "three_way"
+# Amendment A10: V1's fail branch is |d| > z sigma_DQMC with z the two-sided normal quantile at Sidak level over the
+# V1 family (the gated elements of one comparison times the V1 comparisons); pass is unchanged (3 sigma and gate/3).
+V1_fail_alpha = 0.05
+V1_comparisons = 3                # 2 x 2 at both beta, 4 x 2 at beta t = 9.64
+
+# Published references, before any production run (README, "Published references").
+[references.R1_varney2009]
+quantity = "C(0,0) = 1 - 2 d, 10 x 10, beta t = 12"
+values = { "U8" = 0.9053, "U12" = 0.9521 }
+tolerance_abs = 0.006
+[references.R2_sengupta2002]
+quantity = "w_SMA(pi/2, pi/2) / w_SMA(pi, 0), w_SMA = 2 S(q) / chi(q, 0), 8 x 8, beta t = 3"
+values = { "U6" = 0.8866, "U8" = 0.9844 }
+tolerance_abs = 0.015
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Amendments registered before any production run (README, "Amendments before production"). They add to the entries
+# above; where one replaces an entry, that entry says so.
+
+[reading]
+# A5: three-way reading of every ladder-against-reference element (G1-G4, S1, S2). d = ladder - reference;
+# sigma = sqrt(sigma_ref^2 + sigma_ladder^2), each the element's total 1-sigma error, so +-2 sigma is the 95% band.
+# pass: |d| + 2 sigma <= gate and sigma <= gate/3 ([noise] max_fraction_of_gate); miss: |d| - 2 sigma > gate (resolved,
+# whatever sigma); otherwise "protocol failed". Replaces the per-method noise rule for these gates.
+band_sigmas = 2.0
+
+[dqmc.binning_plateau]
+# A3: one-sided test on g = sqrt(2 N2/N) err(2b)/err(b) - 1 per element (N blocks, N2 pairs); threshold from the exact distribution of g for uncorrelated
+# Gaussian blocks at family-wise false-alarm rate alpha (Sidak) over every element a comparison reads, once per dtau
+# run, with the smallest block count of the runs (code/plateau_threshold.py). An element above it reads "protocol failed".
+alpha = 0.05
+min_blocks = 1000                 # blocks per dtau run at the bin size used (rates measured: README, A3)
+
+[dqmc.walker_test]
+# A6: per element and dtau run, one-way analysis of variance of the walker estimates: F test with the per-block variance
+# pooled over the walkers, F(W - 1, sum_w (n_w - 1)). The DQMC file fails if any p < alpha / (family size), Bonferroni
+# over the same family as the plateau test; then every element of the comparison reads "protocol failed".
+alpha = 0.05
+
+[ladder.dmft_convergence]
+# A4: replaces "Im Sigma_imp(i nu_0) changes by less than 0.002t over the last three iterations; G_imp = G_loc within 0.5%".
+drift_iterations = 6              # D1: slope of Im Sigma_imp(i nu_0) over the last six DMFT iterations ...
+drift_pvalue_min = 0.01           #     ... is zero at p >= 0.01 (t test, 4 degrees of freedom)
+sigma0_rel_error_max = 0.01       # D2: replica standard error of Im Sigma_imp(i nu_0) at the ladder input (1p worm stage)
+gimp_gloc_sigmas = 3.0            # D3: |G_imp - G_loc[Sigma_imp]| <= 3 sigma (replica jackknife) at the ten lowest i nu_n (superseded: A10, gimp_gloc_alpha)
+gimp_gloc_frequencies = 10
+gimp_gloc_alpha = 0.05            # A10: D3's bound is the two-sided Student t quantile (replicas - 1 dof), Sidak over the ten frequencies
+density_tol = 1.0e-3              # D4: n_imp = 1
+# Branch rule extension: two solutions = both seeds pass D1-D4 and differ in Im Sigma_imp(i nu_0) or d by more than
+# 3 sigma at the ladder input. At beta t = 9.64 the cooling path then starts from beta t = 4.82 (one solution checked
+# with both seeds there; if two, from 2.41), and beta t = 19.28 warm-starts from the gated 9.64 solution as registered.
+cooling_start_beta_t = [4.82, 2.41]
+
+[ladder.replica_final]
+# A8: every replica's 1p and 2p stages start from a DMFT iteration of its own (worm estimator, mixing 0, from the
+# converged loop, distinct seed), so the noise of the DMFT input enters the replica jackknife and D3. Its measurements
+# are at least this fraction of the replica's 1p measurements.
+nmeas_fraction_of_n1p = 1.0
+
+[ladder.protocol]
+# A11: the ladder file's own protocol, read by compare.py: D1-D4 ([ladder.dmft_convergence]); at least replicas_min
+# replicas; A8 in force; errors from obsfile.py combine with both a box and a shell partner; at the largest beta t the
+# DMFT loop warm-started (readold) from the smaller beta, the registered cooling branch.
+replicas_min = 6
+# A12: the ladder error adds delta_loop, the change of every output when the converged DMFT loop is replaced by an
+# independent loop on the same branch (the other seed at the smaller beta; a second cooling loop, from the other seed's
+# loop, at the larger beta). Each replica's 1p and 2p stages must record their own final DMFT iteration as input.
+error = "sqrt(sigma_jackknife^2 + delta_box^2 + delta_shell^2 + delta_loop^2)"
+
+[dqmc.ergodicity]
+# A9: before production at beta t = 19.28, one 8 x 8 run (L_tau = 192) with --spinx 1 and four walkers, two hot and two
+# Neel starts (dqmc_run.jl --start), 2000 thermalization sweeps and 10 000 measurements each (dqmc_post.py
+# ergodicity). E1: S_xx(q) - S_zz(q) at equal time; E2: hot minus Neel means of S_zz(q) and chi_m(q, 0); at (pi, pi) and
+# G2's momenta, three-way reading ([reading]) against tolerance_rel times the value. Production DQMC walkers alternate
+# hot and Neel starts at both beta, so the walker test (A6) sees a start dependence.
+tolerance_rel = 0.05
+production_starts = "alternate"
+# Revised before the run's reading (second independent review): the run is read only with the registered statistics,
+# both starts and the A3 plateau test (within walkers) passing on the elements read, else "inconclusive"; an element fails only if
+# |d| - z sigma > limit, z at Sidak level fail_alpha over the 12 elements; the A6 walker test on the same elements
+# reads "fail" if it fails. A9's three outcomes and their consequences are unchanged.
+fail_alpha = 0.05
+thermalization_sweeps_min = 2000
+measurements_per_walker_min = 10000
+walkers_per_start_min = 2
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Amendments A13-A16, registered after the lead's decisions on the A9, DMFT-study and V1 readings and before the runs
+# they govern (README, "Amendments before production", A13-A16). Outcomes already read are not revised.
+
+[dqmc.A13]
+# beta t = 19.28 references from the density-channel Hirsch field (dqmc_run.jl --hst density), if the admission test
+# passes; beta t = 9.64 keeps the spin field. Production walkers alternate hot and uniform starts with the density field.
+field = { "9.64" = "HubbardSpinHirschHST", "19.28" = "HubbardDensityHirschHST" }
+# Admission test, all at U = 9.9, beta t = 19.28, density field:
+# T0 machine level on every bin read: |sgn - 1| and |S_xx - S_zz| (runs with --spinx 1)
+T0_sign_tol = 1.0e-8
+T0_sxx_szz_tol = 1.0e-10
+# T1 start dependence: [dqmc.ergodicity]'s reading and validity rules on E2 (E1 vanishes by T0); two hot and two uniform
+# walkers per lattice, 2000 thermalization sweeps and 10 000 measurements each; one extension by 10 000 measurements
+# if a lattice reads inconclusive; still inconclusive, or fail: not admitted (option 2, beta t = 19.28 unreferenced)
+T1_lattices = { "4" = 768, "8" = 192 }   # L -> L_tau
+T1_extension_measurements = 10000
+# T2: V1 on the 2 x 2 torus with A15's L_tau at beta t = 19.28, six walkers, 100 000 measurements per walker and L_tau;
+# admitted only if no element fails and the G1 and G2 elements pass by V1's rules
+T2_measurements_per_walker = 100000
+
+[dqmc.A15]
+# Replaces [dqmc] Ltau: dtau = 0.0502, 0.0377, 0.0251 at both temperatures; the dtau^2 extrapolation and its p-value
+# fallback are unchanged. Confirmed by V1 on the 4 x 2 torus at beta t = 9.64 before any 8 x 8 production.
+Ltau = { "9.64" = [192, 256, 384], "19.28" = [384, 512, 768] }
+
+[ed.A13]
+# The V1 family from A13 on: 2 x 2 and 4 x 2 at 9.64 (read), the 4 x 2 rerun of A15, T2, and the spin-field 2 x 2 at
+# 19.28 read as the record of A9 (with the registration it ran under). Read by compare.py --mode v1 as V1_comparisons.
+V1_comparisons = 5
+
+[ladder.A14]
+# Production DMFT inputs: the extended beta t = 9.64 loops (gated: U = 0 seed; partner: atomic seed) and coolA (gated)
+# and coolB (partner) at 19.28, each polished from its last iteration (readold) before the ladder.
+polish_iterations = 8
+polish_nmeas = { "9.64" = 30000000, "19.28" = 20000000 }   # per rank, 5x the loops' last stage
+polish_mixing_old_share = { "9.64" = 0.0, "19.28" = 0.5 }  # w2dynamics `mixing` (share of the previous iteration)
+# Every convergence or branch statistic on a DMFT iteration series from now on: AR(1) with lag-1 autocorrelation
+# rho = m + (1 - m) J (m: the loop's mixing old share; J: contraction of the DMFT map, measured: 9.64 from the extended
+# loops' gap closing, 0.91 per iteration at m = 0.5; 19.28 from the atomic seed's approach, 0.79 per iteration at
+# m = 0.3). One iteration's error is the stationary sigma_x (sample variance / its AR(1) expectation factor); a mean of
+# n has sigma_x^2/n [1 + 2 sum_k (1 - k/n) rho^k]; D1's slope test is calibrated on simulated AR(1) series
+# (obsfile.ar1_series). Replaces the scatter / sqrt(n) and the ordinary least-squares D1.
+map_contraction = { "9.64" = 0.82, "19.28" = 0.70 }
+# D1 fails on a polished loop: 8 more iterations once; fails again: to the lead before ladder production.
+
+[flags.A16]
+# F1's family: Im Sigma(k, i nu_n) > c sigma for n = 0..F1_n_max at every irreducible k, chi_m(q, i Omega_m) + c sigma <= 0
+# for m = 0..F1_m_max at every irreducible q != 0, Sidak over these tests (c: one-sided Student t, replicas - 1 dof).
+# A7's r_m tests are reported, not flagged.
+F1_n_max = 3
+F1_m_max = 3
+
+# Amendment A17, registered after review and before any read under A14: the stored DMFT iterations (w2dynamics `siw`,
+# `occ`) are the raw solver output y_n = J x_n + e_n of the loop whose input x is A14's AR(1). Their autocorrelation is
+# ARMA(1, 1), r(k) = r1 rho^(k-1), r1 = [J^2 rho V + J (1 - m)] / [J^2 V + 1], V = (1 - m)^2 / (1 - rho^2) (equal to rho at
+# m = 0). sigma_x, sigma_mean, Var(b) and D1's simulated null use it (obsfile.iteration_autocorrelation, ar1_series).
+[ladder.A17]
+iteration_series = "raw_output"
+
+# Amendment A18, registered before production after the 9.64 projection (checks/fund_plan.py on the chunk's L_tau = 192
+# run): elements out of reach of the unit's budget read "protocol failed (underpowered)" on 8 x 8 at beta t = 9.64.
+[dqmc.A18]
+underpowered_L8_b9p64 = ["G1_chi_m (pi, pi) m = 1", "G1_chi_m (pi, pi) m = 2", "G1_chi_m (pi, pi) m = 3", "G4_im_sigma all k"]
+# Budget reallocation before production data (not a gate change): the DQMC share is 320 core-hours, all DQMC compute of
+# the unit on both machines; measurements stop when every element outside the underpowered list reaches gate/(3 sqrt 2)
+# or the share is spent, then A5's noise rule reads them.
+dqmc_share_core_hours = 320
+

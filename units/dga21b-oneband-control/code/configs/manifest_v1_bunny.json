@@ -1,0 +1,275 @@
+{
+ "julia": "/home/matt/workspace/superconductor/.compute/envs/julia/bin/julia",
+ "python": "/home/matt/workspace/superconductor/.compute/envs/b/bin/python",
+ "dga_python": "/home/matt/.cache/dga1-venv/bin/python",
+ "env": {
+  "DGA_C_ENV": "/home/matt/workspace/superconductor/.compute/c-env",
+  "DGA_VENV_DIR": "/home/matt/.cache/dga1-venv"
+ },
+ "name": "dga21b-v1",
+ "root": "~/.cache/dga21b/v1",
+ "cpus": "3-5,9-11",
+ "max_tasks": 3,
+ "memory_total_GB": 5,
+ "core_hour_ceiling": 39,
+ "jobs": [
+  {
+   "type": "ed",
+   "name": "ed_2x2_b9p64",
+   "cores": 1,
+   "mem_GB": 3.5,
+   "lx": 2,
+   "ly": 2,
+   "U": 9.9,
+   "beta": 9.64
+  },
+  {
+   "type": "ed",
+   "name": "ed_4x2_b9p64",
+   "cores": 1,
+   "mem_GB": 3.5,
+   "lx": 4,
+   "ly": 2,
+   "U": 9.9,
+   "beta": 9.64
+  },
+  {
+   "type": "ed",
+   "name": "ed_2x2_b19p28",
+   "cores": 1,
+   "mem_GB": 3.5,
+   "lx": 2,
+   "ly": 2,
+   "U": 9.9,
+   "beta": 19.28
+  },
+  {
+   "type": "dqmc",
+   "name": "v1_2x2_b9p64_lt096",
+   "L": 2,
+   "U": 9.9,
+   "beta": 9.64,
+   "ltau": 96,
+   "walkers": 6,
+   "ntherm": 2000,
+   "nbins": 200,
+   "binsize": 5000,
+   "seed": 30001,
+   "mem_GB": 1.3,
+   "reduce": {
+    "skip_bins": 4
+   }
+  },
+  {
+   "type": "dqmc",
+   "name": "v1_2x2_b9p64_lt128",
+   "L": 2,
+   "U": 9.9,
+   "beta": 9.64,
+   "ltau": 128,
+   "walkers": 6,
+   "ntherm": 2000,
+   "nbins": 200,
+   "binsize": 5000,
+   "seed": 30002,
+   "mem_GB": 1.3,
+   "reduce": {
+    "skip_bins": 4
+   }
+  },
+  {
+   "type": "dqmc",
+   "name": "v1_2x2_b9p64_lt192",
+   "L": 2,
+   "U": 9.9,
+   "beta": 9.64,
+   "ltau": 192,
+   "walkers": 6,
+   "ntherm": 2000,
+   "nbins": 200,
+   "binsize": 5000,
+   "seed": 30003,
+   "mem_GB": 1.3,
+   "reduce": {
+    "skip_bins": 4
+   }
+  },
+  {
+   "type": "extrapolate",
+   "name": "v1_2x2_b9p64",
+   "from": [
+    "v1_2x2_b9p64_lt096",
+    "v1_2x2_b9p64_lt128",
+    "v1_2x2_b9p64_lt192"
+   ]
+  },
+  {
+   "type": "dqmc",
+   "name": "v1_4x2_b9p64_lt096",
+   "L": 4,
+   "U": 9.9,
+   "beta": 9.64,
+   "ltau": 96,
+   "walkers": 6,
+   "ntherm": 2000,
+   "nbins": 200,
+   "binsize": 2500,
+   "seed": 30004,
+   "mem_GB": 1.3,
+   "reduce": {
+    "skip_bins": 4
+   },
+   "Ly": 2
+  },
+  {
+   "type": "dqmc",
+   "name": "v1_4x2_b9p64_lt128",
+   "L": 4,
+   "U": 9.9,
+   "beta": 9.64,
+   "ltau": 128,
+   "walkers": 6,
+   "ntherm": 2000,
+   "nbins": 200,
+   "binsize": 2500,
+   "seed": 30005,
+   "mem_GB": 1.3,
+   "reduce": {
+    "skip_bins": 4
+   },
+   "Ly": 2
+  },
+  {
+   "type": "dqmc",
+   "name": "v1_4x2_b9p64_lt192",
+   "L": 4,
+   "U": 9.9,
+   "beta": 9.64,
+   "ltau": 192,
+   "walkers": 6,
+   "ntherm": 2000,
+   "nbins": 200,
+   "binsize": 2500,
+   "seed": 30006,
+   "mem_GB": 1.3,
+   "reduce": {
+    "skip_bins": 4
+   },
+   "Ly": 2
+  },
+  {
+   "type": "extrapolate",
+   "name": "v1_4x2_b9p64",
+   "from": [
+    "v1_4x2_b9p64_lt096",
+    "v1_4x2_b9p64_lt128",
+    "v1_4x2_b9p64_lt192"
+   ]
+  },
+  {
+   "type": "dqmc",
+   "name": "v1_2x2_b19p28_lt192",
+   "L": 2,
+   "U": 9.9,
+   "beta": 19.28,
+   "ltau": 192,
+   "walkers": 6,
+   "ntherm": 2000,
+   "nbins": 200,
+   "binsize": 2500,
+   "seed": 30007,
+   "mem_GB": 1.3,
+   "reduce": {
+    "skip_bins": 4
+   }
+  },
+  {
+   "type": "dqmc",
+   "name": "v1_2x2_b19p28_lt256",
+   "L": 2,
+   "U": 9.9,
+   "beta": 19.28,
+   "ltau": 256,
+   "walkers": 6,
+   "ntherm": 2000,
+   "nbins": 200,
+   "binsize": 2500,
+   "seed": 30008,
+   "mem_GB": 1.3,
+   "reduce": {
+    "skip_bins": 4
+   }
+  },
+  {
+   "type": "dqmc",
+   "name": "v1_2x2_b19p28_lt384",
+   "L": 2,
+   "U": 9.9,
+   "beta": 19.28,
+   "ltau": 384,
+   "walkers": 6,
+   "ntherm": 2000,
+   "nbins": 200,
+   "binsize": 2500,
+   "seed": 30009,
+   "mem_GB": 1.3,
+   "reduce": {
+    "skip_bins": 4
+   }
+  },
+  {
+   "type": "extrapolate",
+   "name": "v1_2x2_b19p28",
+   "from": [
+    "v1_2x2_b19p28_lt192",
+    "v1_2x2_b19p28_lt256",
+    "v1_2x2_b19p28_lt384"
+   ]
+  },
+  {
+   "type": "dqmc",
+   "name": "v1_4x2_b9p64_lt256",
+   "L": 4,
+   "U": 9.9,
+   "beta": 9.64,
+   "ltau": 256,
+   "walkers": 6,
+   "ntherm": 2000,
+   "nbins": 200,
+   "binsize": 2500,
+   "seed": 30008,
+   "mem_GB": 1.3,
+   "reduce": {
+    "skip_bins": 4
+   },
+   "Ly": 2
+  },
+  {
+   "type": "dqmc",
+   "name": "v1_4x2_b9p64_lt384",
+   "L": 4,
+   "U": 9.9,
+   "beta": 9.64,
+   "ltau": 384,
+   "walkers": 6,
+   "ntherm": 2000,
+   "nbins": 200,
+   "binsize": 2500,
+   "seed": 30009,
+   "mem_GB": 1.3,
+   "reduce": {
+    "skip_bins": 4
+   },
+   "Ly": 2
+  },
+  {
+   "type": "extrapolate",
+   "name": "v1_4x2_b9p64_a15",
+   "from": [
+    "v1_4x2_b9p64_lt192",
+    "v1_4x2_b9p64_lt256",
+    "v1_4x2_b9p64_lt384"
+   ]
+  }
+ ]
+}

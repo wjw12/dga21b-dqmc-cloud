@@ -1,0 +1,38 @@
+{
+ "name": "dga21b-a9",
+ "root": "~/.cache/dga21b/a9",
+ "cpus": "28-31",
+ "memory_total_GB": 5,
+ "core_hour_ceiling": 7,
+ "julia": "/home/orlando/superconductor/.compute/envs/julia/bin/julia",
+ "python": "/home/orlando/superconductor/.compute/envs/b/bin/python",
+ "jobs": [
+  {
+   "type": "dqmc",
+   "name": "erg_L8_b19p28_lt192",
+   "L": 8,
+   "U": 9.9,
+   "beta": 19.28,
+   "ltau": 192,
+   "walkers": 4,
+   "ntherm": 2000,
+   "nbins": 200,
+   "binsize": 50,
+   "seed": 919200,
+   "mem_GB": 1.5,
+   "extra": {
+    "spinx": 1
+   },
+   "starts": [
+    "hot",
+    "neel",
+    "hot",
+    "neel"
+   ],
+   "reduce": {
+    "skip_bins": 0,
+    "rebin": 1
+   }
+  }
+ ]
+}

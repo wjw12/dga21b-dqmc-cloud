@@ -1,0 +1,192 @@
+{
+ "julia": "/home/matt/workspace/superconductor/.compute/envs/julia/bin/julia",
+ "python": "/home/matt/workspace/superconductor/.compute/envs/b/bin/python",
+ "dga_python": "/home/matt/.cache/dga1-venv/bin/python",
+ "env": {
+  "DGA_C_ENV": "/home/matt/workspace/superconductor/.compute/c-env",
+  "DGA_VENV_DIR": "/home/matt/.cache/dga1-venv"
+ },
+ "name": "dga21b-dqmc",
+ "root": "~/.cache/dga21b/dqmc",
+ "cpus": "0-11",
+ "max_tasks": 6,
+ "memory_total_GB": 8,
+ "core_hour_ceiling": 238,
+ "_note": "Production DQMC, beta t = 9.64 (README, production funding rule). Stage 1: x3 of the starting allocation on 8 x 8 (L_tau 192 continues the chunk's walkers); 4 x 4 at its starting allocation. Ceiling = DQMC share 320 minus the unit's other DQMC (paired field validation <= 12, V1 including the A15 extension <= 42, A9 5.6, A13 <= 13, R1 1.1, R2 5, dev 3.1); this ledger already holds the chunk (6.05).",
+ "jobs": [
+  {
+   "type": "dqmc",
+   "name": "L8_b9p64_lt384",
+   "L": 8,
+   "U": 9.9,
+   "beta": 9.64,
+   "ltau": 384,
+   "walkers": 6,
+   "ntherm": 2000,
+   "nbins": 1200,
+   "binsize": 50,
+   "seed": 838400,
+   "mem_GB": 1.3,
+   "reduce": {
+    "skip_bins": 0,
+    "rebin": 1
+   },
+   "starts": [
+    "hot",
+    "neel",
+    "hot",
+    "neel",
+    "hot",
+    "neel"
+   ]
+  },
+  {
+   "type": "dqmc",
+   "name": "L8_b9p64_lt256",
+   "L": 8,
+   "U": 9.9,
+   "beta": 9.64,
+   "ltau": 256,
+   "walkers": 6,
+   "ntherm": 2000,
+   "nbins": 600,
+   "binsize": 50,
+   "seed": 825600,
+   "mem_GB": 1.3,
+   "reduce": {
+    "skip_bins": 0,
+    "rebin": 1
+   },
+   "starts": [
+    "hot",
+    "neel",
+    "hot",
+    "neel",
+    "hot",
+    "neel"
+   ]
+  },
+  {
+   "type": "dqmc",
+   "name": "L8_b9p64_lt192",
+   "L": 8,
+   "U": 9.9,
+   "beta": 9.64,
+   "ltau": 192,
+   "walkers": 6,
+   "ntherm": 2000,
+   "nbins": 600,
+   "binsize": 50,
+   "seed": 8192,
+   "mem_GB": 1.3,
+   "reduce": {
+    "skip_bins": 0,
+    "rebin": 1
+   },
+   "starts": [
+    "hot",
+    "neel",
+    "hot",
+    "neel",
+    "hot",
+    "neel"
+   ]
+  },
+  {
+   "type": "extrapolate",
+   "name": "L8_b9p64",
+   "from": [
+    "L8_b9p64_lt192",
+    "L8_b9p64_lt256",
+    "L8_b9p64_lt384"
+   ]
+  },
+  {
+   "type": "dqmc",
+   "name": "L4_b9p64_lt192",
+   "L": 4,
+   "U": 9.9,
+   "beta": 9.64,
+   "ltau": 192,
+   "walkers": 6,
+   "ntherm": 2000,
+   "nbins": 100,
+   "binsize": 50,
+   "seed": 419200,
+   "mem_GB": 1.3,
+   "reduce": {
+    "skip_bins": 0,
+    "rebin": 1
+   },
+   "starts": [
+    "hot",
+    "neel",
+    "hot",
+    "neel",
+    "hot",
+    "neel"
+   ]
+  },
+  {
+   "type": "dqmc",
+   "name": "L4_b9p64_lt256",
+   "L": 4,
+   "U": 9.9,
+   "beta": 9.64,
+   "ltau": 256,
+   "walkers": 6,
+   "ntherm": 2000,
+   "nbins": 100,
+   "binsize": 50,
+   "seed": 425600,
+   "mem_GB": 1.3,
+   "reduce": {
+    "skip_bins": 0,
+    "rebin": 1
+   },
+   "starts": [
+    "hot",
+    "neel",
+    "hot",
+    "neel",
+    "hot",
+    "neel"
+   ]
+  },
+  {
+   "type": "dqmc",
+   "name": "L4_b9p64_lt384",
+   "L": 4,
+   "U": 9.9,
+   "beta": 9.64,
+   "ltau": 384,
+   "walkers": 6,
+   "ntherm": 2000,
+   "nbins": 200,
+   "binsize": 50,
+   "seed": 438400,
+   "mem_GB": 1.3,
+   "reduce": {
+    "skip_bins": 0,
+    "rebin": 1
+   },
+   "starts": [
+    "hot",
+    "neel",
+    "hot",
+    "neel",
+    "hot",
+    "neel"
+   ]
+  },
+  {
+   "type": "extrapolate",
+   "name": "L4_b9p64",
+   "from": [
+    "L4_b9p64_lt192",
+    "L4_b9p64_lt256",
+    "L4_b9p64_lt384"
+   ]
+  }
+ ]
+}

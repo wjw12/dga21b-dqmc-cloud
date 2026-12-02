@@ -1,0 +1,46 @@
+{
+ "julia": "/home/matt/workspace/superconductor/.compute/envs/julia/bin/julia",
+ "python": "/home/matt/workspace/superconductor/.compute/envs/b/bin/python",
+ "dga_python": "/home/matt/.cache/dga1-venv/bin/python",
+ "env": {
+  "DGA_C_ENV": "/home/matt/workspace/superconductor/.compute/c-env",
+  "DGA_VENV_DIR": "/home/matt/.cache/dga1-venv"
+ },
+ "name": "dga21b-field-validation-256",
+ "root": "~/.cache/dga21b/field-validation-256",
+ "cpus": "0-11",
+ "max_tasks": 6,
+ "memory_total_GB": 8,
+ "core_hour_ceiling": 11,
+ "jobs": [
+  {
+   "type": "dqmc",
+   "name": "paired",
+   "L": 4,
+   "U": 9.9,
+   "beta": 9.64,
+   "ltau": 256,
+   "walkers": 6,
+   "ntherm": 2000,
+   "nbins": 404,
+   "binsize": 2500,
+   "seed": 760100,
+   "mem_GB": 1.3,
+   "reduce": {
+    "skip_bins": 4
+   },
+   "Ly": 2,
+   "starts": [
+    "hot",
+    "neel",
+    "hot",
+    "neel",
+    "hot",
+    "neel"
+   ],
+   "extra": {
+    "save-spin-field": 1
+   }
+  }
+ ]
+}

@@ -1,0 +1,121 @@
+{
+ "root": "~/.cache/dga21b/polish",
+ "cpus": "0-2,6-8",
+ "max_tasks": 3,
+ "memory_total_GB": 3,
+ "julia": "/home/matt/workspace/superconductor/.compute/envs/julia/bin/julia",
+ "python": "/home/matt/workspace/superconductor/.compute/envs/b/bin/python",
+ "dga_python": "/home/matt/.cache/dga1-venv/bin/python",
+ "env": {
+  "DGA_C_ENV": "/home/matt/workspace/superconductor/.compute/c-env",
+  "DGA_VENV_DIR": "/home/matt/.cache/dga1-venv"
+ },
+ "name": "dga21b-polish",
+ "core_hour_ceiling": 14,
+ "jobs": [
+  {
+   "type": "ladder",
+   "name": "pol_L8_b9p64_metal",
+   "cores": 3,
+   "mem_GB": 3,
+   "config": {
+    "Lx": 8,
+    "Ly": 8,
+    "U": 9.9,
+    "beta": 9.64,
+    "box": [
+     20,
+     30,
+     100
+    ],
+    "n_replicas": 6,
+    "dmft_estimator": "worm",
+    "dmft_worm_eta": 0.105,
+    "dmft_steps": 8,
+    "dmft_nmeas": 30000000,
+    "dmft_readold": "~/.cache/dga21b/runs/lad_L8_b9p64_metal_ext/dmft.hdf5",
+    "dmft_mixing": 0.0,
+    "seed": 230001,
+    "stop_after": "dmft"
+   }
+  },
+  {
+   "type": "ladder",
+   "name": "pol_L8_b9p64_atomic",
+   "cores": 3,
+   "mem_GB": 3,
+   "config": {
+    "Lx": 8,
+    "Ly": 8,
+    "U": 9.9,
+    "beta": 9.64,
+    "box": [
+     20,
+     30,
+     100
+    ],
+    "n_replicas": 6,
+    "dmft_estimator": "worm",
+    "dmft_worm_eta": 0.105,
+    "dmft_steps": 8,
+    "dmft_nmeas": 30000000,
+    "dmft_readold": "~/.cache/dga21b/runs/lad_L8_b9p64_atomic_ext/dmft.hdf5",
+    "dmft_mixing": 0.0,
+    "seed": 230002,
+    "stop_after": "dmft"
+   }
+  },
+  {
+   "type": "ladder",
+   "name": "pol_L8_b19p28_coolA",
+   "cores": 3,
+   "mem_GB": 3,
+   "config": {
+    "Lx": 8,
+    "Ly": 8,
+    "U": 9.9,
+    "beta": 19.28,
+    "box": [
+     20,
+     30,
+     100
+    ],
+    "n_replicas": 6,
+    "dmft_estimator": "worm",
+    "dmft_worm_eta": 0.05,
+    "dmft_steps": 8,
+    "dmft_nmeas": 20000000,
+    "dmft_readold": "~/.cache/dga21b/runs/lad_L8_b19p28_coolA/dmft.hdf5",
+    "dmft_mixing": 0.5,
+    "seed": 230003,
+    "stop_after": "dmft"
+   }
+  },
+  {
+   "type": "ladder",
+   "name": "pol_L8_b19p28_coolB",
+   "cores": 3,
+   "mem_GB": 3,
+   "config": {
+    "Lx": 8,
+    "Ly": 8,
+    "U": 9.9,
+    "beta": 19.28,
+    "box": [
+     20,
+     30,
+     100
+    ],
+    "n_replicas": 6,
+    "dmft_estimator": "worm",
+    "dmft_worm_eta": 0.05,
+    "dmft_steps": 8,
+    "dmft_nmeas": 20000000,
+    "dmft_readold": "~/.cache/dga21b/runs/lad_L8_b19p28_coolB/dmft.hdf5",
+    "dmft_mixing": 0.5,
+    "seed": 230004,
+    "stop_after": "dmft"
+   }
+  }
+ ]
+}

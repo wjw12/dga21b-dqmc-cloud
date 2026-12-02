@@ -1,0 +1,172 @@
+{
+ "name": "dga21b-a13",
+ "root": "~/.cache/dga21b/a13",
+ "cpus": "28-31",
+ "memory_total_GB": 5.5,
+ "core_hour_ceiling": 13,
+ "julia": "/home/orlando/superconductor/.compute/envs/julia/bin/julia",
+ "python": "/home/orlando/superconductor/.compute/envs/b/bin/python",
+ "jobs": [
+  {
+   "type": "dqmc",
+   "name": "t1_L4_b19p28_lt768",
+   "L": 4,
+   "U": 9.9,
+   "beta": 19.28,
+   "ltau": 768,
+   "walkers": 4,
+   "ntherm": 2000,
+   "nbins": 400,
+   "binsize": 50,
+   "seed": 1376800,
+   "mem_GB": 1.3,
+   "extra": {
+    "hst": "density",
+    "spinx": 1
+   },
+   "starts": [
+    "hot",
+    "uniform",
+    "hot",
+    "uniform"
+   ],
+   "reduce": {
+    "skip_bins": 0,
+    "rebin": 1
+   }
+  },
+  {
+   "type": "dqmc",
+   "name": "t1_L8_b19p28_lt192",
+   "L": 8,
+   "U": 9.9,
+   "beta": 19.28,
+   "ltau": 192,
+   "walkers": 4,
+   "ntherm": 2000,
+   "nbins": 200,
+   "binsize": 50,
+   "seed": 1819200,
+   "mem_GB": 1.3,
+   "extra": {
+    "hst": "density"
+   },
+   "starts": [
+    "hot",
+    "uniform",
+    "hot",
+    "uniform"
+   ],
+   "reduce": {
+    "skip_bins": 0,
+    "rebin": 1
+   }
+  },
+  {
+   "type": "dqmc",
+   "name": "t2_2x2_b19p28_lt384",
+   "L": 2,
+   "U": 9.9,
+   "beta": 19.28,
+   "ltau": 384,
+   "walkers": 6,
+   "ntherm": 2000,
+   "nbins": 204,
+   "binsize": 500,
+   "seed": 1238400,
+   "mem_GB": 1.3,
+   "extra": {
+    "hst": "density"
+   },
+   "starts": [
+    "hot",
+    "uniform",
+    "hot",
+    "uniform",
+    "hot",
+    "uniform"
+   ],
+   "reduce": {
+    "skip_bins": 4,
+    "rebin": 1
+   }
+  },
+  {
+   "type": "dqmc",
+   "name": "t2_2x2_b19p28_lt512",
+   "L": 2,
+   "U": 9.9,
+   "beta": 19.28,
+   "ltau": 512,
+   "walkers": 6,
+   "ntherm": 2000,
+   "nbins": 204,
+   "binsize": 500,
+   "seed": 1251200,
+   "mem_GB": 1.3,
+   "extra": {
+    "hst": "density"
+   },
+   "starts": [
+    "hot",
+    "uniform",
+    "hot",
+    "uniform",
+    "hot",
+    "uniform"
+   ],
+   "reduce": {
+    "skip_bins": 4,
+    "rebin": 1
+   }
+  },
+  {
+   "type": "dqmc",
+   "name": "t2_2x2_b19p28_lt768",
+   "L": 2,
+   "U": 9.9,
+   "beta": 19.28,
+   "ltau": 768,
+   "walkers": 6,
+   "ntherm": 2000,
+   "nbins": 204,
+   "binsize": 500,
+   "seed": 1276800,
+   "mem_GB": 1.3,
+   "extra": {
+    "hst": "density"
+   },
+   "starts": [
+    "hot",
+    "uniform",
+    "hot",
+    "uniform",
+    "hot",
+    "uniform"
+   ],
+   "reduce": {
+    "skip_bins": 4,
+    "rebin": 1
+   }
+  },
+  {
+   "type": "ed",
+   "name": "ed_2x2_b19p28",
+   "cores": 1,
+   "mem_GB": 1.0,
+   "lx": 2,
+   "ly": 2,
+   "U": 9.9,
+   "beta": 19.28
+  },
+  {
+   "type": "extrapolate",
+   "name": "t2_2x2_b19p28",
+   "from": [
+    "t2_2x2_b19p28_lt384",
+    "t2_2x2_b19p28_lt512",
+    "t2_2x2_b19p28_lt768"
+   ]
+  }
+ ]
+}

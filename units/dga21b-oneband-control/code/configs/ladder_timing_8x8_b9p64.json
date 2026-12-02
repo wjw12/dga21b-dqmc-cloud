@@ -1,0 +1,19 @@
+{
+ "tag": "timing_8x8_U9p9_b9p64",
+ "Lx": 8,
+ "Ly": 8,
+ "U": 9.9,
+ "beta": 9.64,
+ "box": [
+  20,
+  30,
+  100
+ ],
+ "n_replicas": 6,
+ "dmft_steps": 15,
+ "dmft_nmeas": 200000,
+ "n1p": 2000000,
+ "n2p": 2000000,
+ "eta_pre_n": 100000,
+ "work_root": "~/.cache/dga21b/dev/ladder"
+}

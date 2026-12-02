@@ -1,0 +1,4 @@
+[deps]
+JSON3 = "0f8b85d8-7281-11e9-16c2-39a750bddbf1"
+MPI = "da04e1cc-30fd-572f-bb4f-1f8673147195"
+SmoQyDQMC = "00e12d65-277b-447e-9c1d-a17422dd36f5"
