@@ -4,7 +4,7 @@ Execute the DGA2-1B stage-1 DQMC production run. This is CPU work, not GPU work.
 
 ## 1. Machine choice
 
-Preferred: at least 32 vCPUs and 32 GiB RAM. Better if inexpensive: 64 vCPUs and 64 GiB RAM. The run needs only 18 concurrent walkers, each about 1.3 GiB, so excess CPU does not reduce the critical path. Expected wall time is roughly 3-6 hours on recent x86 cores, plus installation.
+Preferred: at least 32 vCPUs and 32 GiB RAM. Better if inexpensive: 64 vCPUs and 64 GiB RAM. The run needs only 18 concurrent walkers, each about 1.3 GiB, so excess CPU does not reduce the critical path. Expected wall time is roughly 6-9 hours on recent x86 cores, plus installation; the L_tau = 384 walkers are the critical path.
 
 Use an x86_64 Linux VM with outbound network access. Do not use an ARM VM.
 
