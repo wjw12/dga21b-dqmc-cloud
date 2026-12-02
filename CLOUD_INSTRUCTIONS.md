@@ -22,7 +22,7 @@ No compiler, MPI installation, GPU driver, CUDA toolkit, or extra solver is need
 Clone this repository and enter it:
 
 ```sh
-git clone <REPOSITORY_URL> dga21b-cloud
+git clone https://github.com/wjw12/dga21b-dqmc-cloud.git dga21b-cloud
 cd dga21b-cloud
 ```
 
